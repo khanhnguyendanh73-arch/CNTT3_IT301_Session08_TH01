@@ -23,12 +23,12 @@ class WaitingLine:
 
     def to_text(self):
         """Có sẵn. Chuỗi dạng "VP001 -> VP002 -> None"."""
-        parts = []
+        part = []
         current = self.head
         while current is not None:
-            parts.append(str(current.value))
+            part.append(str(current.value))
             current = current.next
-        return " -> ".join(parts + ["None"])
+        return " -> ".join(part + ["None"])
 
     def add_last(self, value):
         """Thêm value vào cuối (sau tail); danh sách rỗng thì node mới vừa là head vừa là tail."""
@@ -61,13 +61,13 @@ class WaitingLine:
 
     def find(self, value):
         """Vị trí (đếm từ 0) của node đầu tiên có giá trị value, không có trả None."""
-        index = 0
+        i = 0
         current = self.head
         while current is not None:
             if current.value == value:
-                return index
+                return i
             current = current.next
-            index += 1
+            i += 1
         return None
 
     def remove(self, value):
@@ -101,7 +101,7 @@ def take_ticket(line):
 def make_line():
     """Có sẵn. Hàng chờ mẫu: đã cấp VP001 đến VP004."""
     line = WaitingLine()
-    for _ in range(4):
+    for i in range(4):
         take_ticket(line)
     return line
 
@@ -110,14 +110,14 @@ def normalize(text):
     """Số thứ tự viết hoa, bỏ khoảng trắng; sai dạng báo ValueError("Số thứ tự phải có dạng VP và 3 chữ số")."""
     if not isinstance(text, str):
         raise ValueError("Số thứ tự phải có dạng VP và 3 chữ số")
-    cleaned = text.strip().upper()
+    clean = text.strip().upper()
     if (
-        len(cleaned) != 5
-        or not cleaned.startswith("VP")
-        or not (cleaned[2:].isascii() and cleaned[2:].isdigit())
+        len(clean) != 5
+        or not clean.startswith("VP")
+        or not (clean[2:].isascii() and clean[2:].isdigit())
     ):
         raise ValueError("Số thứ tự phải có dạng VP và 3 chữ số")
-    return cleaned
+    return clean
 
 
 def call_next(line):
@@ -128,10 +128,10 @@ def call_next(line):
 def position(line, text):
     """Vị trí (đếm từ 1) của số thứ tự text trong hàng; không có báo ValueError("Không có số <số> trong hàng chờ")."""
     ticket = normalize(text)
-    index = line.find(ticket)
-    if index is None:
+    i = line.find(ticket)
+    if i is None:
         raise ValueError(f"Không có số {ticket} trong hàng chờ")
-    return index + 1
+    return i + 1
 
 
 def leave(line, text):

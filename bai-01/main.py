@@ -26,9 +26,9 @@ def main():
             print(waiting_line.to_text())
             print(f"Đang chờ: {waiting_line.count()} khách")
         elif choice == "2":
-            ahead_count = waiting_line.count()
+            count = waiting_line.count()
             new_ticket = take_ticket(waiting_line)
-            print(f"Đã cấp số {new_ticket}. Phía trước có {ahead_count} khách.")
+            print(f"Đã cấp số {new_ticket}. Phía trước có {count} khách.")
         elif choice == "3":
             try:
                 called_ticket = call_next(waiting_line)
@@ -36,9 +36,9 @@ def main():
             except IndexError:
                 print("Không còn khách trong hàng chờ.")
         elif choice == "4":
-            raw_ticket = input("Số thứ tự: ")
+            ticket_input = input("Số thứ tự: ")
             try:
-                ticket_code = normalize(raw_ticket)
+                ticket_code = normalize(ticket_input)
                 ticket_pos = position(waiting_line, ticket_code)
                 print(
                     f"{ticket_code} đang ở vị trí {ticket_pos}, "
@@ -47,9 +47,9 @@ def main():
             except ValueError as error:
                 print(f"Lỗi: {error}")
         elif choice == "5":
-            raw_ticket = input("Số thứ tự: ")
+            ticket_input = input("Số thứ tự: ")
             try:
-                left_ticket = leave(waiting_line, raw_ticket)
+                left_ticket = leave(waiting_line, ticket_input)
                 print(f"Khách số {left_ticket} đã rời hàng chờ.")
             except ValueError as error:
                 print(f"Lỗi: {error}")
